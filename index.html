@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Designação S-89-T - Cópia Final (Justificado Perfeito)</title>
+    
+    <style>
+        /* Cor de Fundo do Site em Azul */
+        body {
+            background-color: #e6f0ff; 
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .container-azul {
+            background-color: white; 
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 800px; 
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #004c99; 
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* ----------------------------------- */
+        /* Estilos do Documento Visual (S-89-T) - COPIA FINAL */
+        /* ----------------------------------- */
+        .documento-s89 {
+            /* LARGURA OTIMIZADA para forçar a quebra correta com justificação */
+            max-width: 415px; 
+            width: 90%; 
+            margin: 30px auto; 
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+            /* Padding ajustado */
+            padding: 30px 40px; 
+            border: 1px solid black; 
+            font-family: Arial, sans-serif; 
+            color: #333; 
+        }
+
+        /* Título Principal */
+        .documento-s89 header {
+            text-align: center;
+            margin-bottom: 25px; 
+            line-height: 1.1; 
+            font-size: 14pt; 
+            font-weight: 900; 
+        }
+
+        .documento-s89 header p {
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        /* Campos de Preenchimento (Nome, Data, Número da parte) */
+        .campos-preenchimento > div {
+            margin-bottom: 15px; 
+            display: flex;
+            align-items: baseline; 
+        }
+
+        .campos-preenchimento .rotulo {
+            font-weight: bold;
+            width: 120px; 
+            flex-shrink: 0;
+            font-size: 11pt; 
+            line-height: 1.1; 
+            white-space: nowrap; 
+        }
+
+        .campos-preenchimento .valor {
+            flex-grow: 1;
+            padding: 0 5px;
+            min-height: 1.1em; 
+            overflow: hidden; 
+            white-space: nowrap; 
+            text-overflow: ellipsis; 
+            font-size: 11pt;
+            line-height: 1.1; 
+            /* REMOVIDA a linha pontilhada */
+            border-bottom: none;
+        }
+
+        /* Local */
+        .local-selecao {
+            margin-top: 25px; 
+            margin-bottom: 25px; 
+        }
+
+        .rotulo-local {
+            font-weight: bold;
+            margin-bottom: 5px; 
+            font-size: 11pt;
+        }
+
+        .opcoes-quadradinho {
+            margin-left: 2px; 
+        }
+
+        .opcao-local {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px; 
+            font-size: 11pt;
+        }
+
+        .quadrado {
+            width: 13px; 
+            height: 13px;
+            border: 1px solid black;
+            margin-right: 8px; 
+            display: inline-block;
+            box-sizing: border-box; 
+            vertical-align: middle; 
+        }
+
+        .quadrado.checked {
+            background-color: black; 
+        }
+
+        /* Observação - LINHAS JUSTIFICADAS COM ÚLTIMA LINHA À ESQUERDA */
+        .observacao {
+            margin-top: 25px; 
+            font-size: 12pt;
+            line-height: 1.4; 
+        }
+
+        .linha-justificada1 {
+            display: block;
+            text-align: justify;
+            width: 100%;
+            word-spacing: 7.0px;
+            letter-spacing: 0.1px;
+            margin-bottom: 2px;
+        }
+        .linha-justificada2 {
+            display: block;
+            text-align: justify;
+            width: 100%;
+            word-spacing: 4.0px;
+            letter-spacing: 0.1px;
+            margin-bottom: 2px;
+        }
+        .linha-justificada {
+            display: block;
+            text-align: justify;
+            width: 100%;
+            word-spacing: 1.0px;
+            letter-spacing: 0.1px;
+            margin-bottom: 2px;
+        }
+        .linha-justificada4 {
+            display: block;
+            text-align: justify;
+            width: 100%;
+            word-spacing: 2.5px;
+            letter-spacing: 0.1px;
+            margin-bottom: 2px;
+        }
+        .linha-esquerda {
+            display: block;
+            text-align: left;
+            width: 100%;
+            margin-bottom: 0;
+        }
+
+        /* Rodapé */
+        .rodape {
+            display: flex;
+            justify-content: flex-start; 
+            font-size: 8pt; 
+            margin-top: 15px; 
+        }
+        
+        .rodape span {
+            font-weight:; 
+        }
+
+        .rodape span:first-child {
+            margin-right: 5px; 
+        }
+        
+        /* ----------------------------------- */
+        /* Estilos do Formulário de Entrada (Mantido) */
+        /* ----------------------------------- */
+        #formulario-entrada label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        #formulario-entrada input[type="text"] {
+            width: calc(100% - 10px);
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .opcoes-local {
+            margin-bottom: 20px;
+        }
+        #btnBaixarImagem {
+            background-color: #004c99;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+        #btnBaixarImagem:hover {
+            background-color: #003366;
+        }
+        #historico {
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        #tabelaHistorico {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        #tabelaHistorico th, #tabelaHistorico td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        #tabelaHistorico th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-azul">
+        <h1>Gerador de Designação - Nossa Vida e Ministério Cristão</h1>
+        
+        <div id="formulario-entrada">
+            <h2>Preencha os Dados</h2>
+            <form id="designacaoForm">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" required>
+
+                <label for="ajudante">Ajudante:</label>
+                <input type="text" id="ajudante" name="ajudante">
+
+                <label for="data">Data (DD/MM/AAAA):</label>
+                <input type="text" id="data" name="data" required>
+
+                <label for="numParte">Número da parte:</label>
+                <input type="text" id="numParte" name="numParte" required>
+
+                <label>Local:</label>
+                <div class="opcoes-local">
+                    <input type="radio" id="principal" name="local" value="Salão principal" required>
+                    <label for="principal">Salão principal</label><br>
+
+                    <input type="radio" id="salaB" name="local" value="Sala B">
+                    <label for="salaB">Sala B</label><br>
+
+                    <input type="radio" id="salaC" name="local" value="Sala C">
+                    <label for="salaC">Sala C</label>
+                </div>
+
+                <button type="button" id="btnBaixarImagem">Baixar Imagem / Registrar</button>
+            </form>
+        </div>
+
+        <div id="documento-visual" class="documento-s89">
+            <header>
+                <p>DESIGNAÇÃO PARA A REUNIÃO</p>
+                <p>NOSSA VIDA E MINISTÉRIO CRISTÃO</p>
+            </header>
+
+            <div class="campos-preenchimento">
+                <div>
+                    <span class="rotulo">Nome:</span>
+                    <span id="displayNome" class="valor"></span>
+                </div>
+                <div>
+                    <span class="rotulo">Ajudante:</span>
+                    <span id="displayAjudante" class="valor"></span>
+                </div>
+                <div>
+                    <span class="rotulo">Data:</span>
+                    <span id="displayData" class="valor"></span>
+                </div>
+                <div>
+                    <span class="rotulo">Número da parte:</span>
+                    <span id="displayNumParte" class="valor"></span>
+                </div>
+            </div>
+
+            <div class="local-selecao">
+                <p class="rotulo-local">Local:</p>
+                <div class="opcoes-quadradinho">
+                    <div class="opcao-local">
+                        <span id="checkPrincipal" class="quadrado"></span>
+                        <span>Salão principal</span>
+                    </div>
+                    <div class="opcao-local">
+                        <span id="checkSalaB" class="quadrado"></span>
+                        <span>Sala B</span>
+                    </div>
+                    <div class="opcao-local">
+                        <span id="checkSalaC" class="quadrado"></span>
+                        <span>Sala C</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="observacao">
+                <span class="linha-justificada1">
+                    <strong>Observação para o estudante:</strong> A lição e a fonte
+                </span>
+                <span class="linha-justificada2">
+                    de matéria para a sua designação estão na Apostila
+                </span>
+                <span class="linha-justificada">
+                    da Reunião Vida e Ministério. Veja as instruções para a
+                </span>
+                <span class="linha-justificada4">
+                    parte que estão nas Instruções para a Reunião Nossa
+                </span>
+                <span class="linha-esquerda">
+                    Vida e Ministério Cristão (S-38).
+                </span>
+            </div>
+
+            <div class="rodape">
+                <span>S-89-T</span>
+                <span>11/23</span> 
+            </div>
+        </div>
+
+        <div id="historico">
+            <h2>Histórico de Designações</h2>
+            <table id="tabelaHistorico">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Ajudante</th>
+                        <th>Data da Parte</th>
+                        <th>Local</th>
+                        <th>Data de Envio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('designacaoForm');
+            const btnBaixar = document.getElementById('btnBaixarImagem');
+            const documentoVisual = document.getElementById('documento-visual');
+            const tabelaHistorico = document.querySelector('#tabelaHistorico tbody');
+
+            function atualizarDocumentoVisual() {
+                const nome = document.getElementById('nome').value;
+                const ajudante = document.getElementById('ajudante').value;
+                const data = document.getElementById('data').value;
+                const numParte = document.getElementById('numParte').value;
+                const local = document.querySelector('input[name="local"]:checked')?.value || '';
+
+                document.getElementById('displayNome').textContent = nome;
+                document.getElementById('displayAjudante').textContent = ajudante;
+                document.getElementById('displayData').textContent = data;
+                document.getElementById('displayNumParte').textContent = numParte;
+
+                document.getElementById('checkPrincipal').classList.remove('checked');
+                document.getElementById('checkSalaB').classList.remove('checked');
+                document.getElementById('checkSalaC').classList.remove('checked');
+
+                if (local === 'Salão principal') {
+                    document.getElementById('checkPrincipal').classList.add('checked');
+                } else if (local === 'Sala B') {
+                    document.getElementById('checkSalaB').classList.add('checked');
+                } else if (local === 'Sala C') {
+                    document.getElementById('checkSalaC').classList.add('checked');
+                }
+            }
+
+            form.addEventListener('input', atualizarDocumentoVisual);
+            atualizarDocumentoVisual(); 
+
+            btnBaixar.addEventListener('click', async () => {
+                const nomeParte = document.getElementById('nome').value;
+                const dataParte = document.getElementById('data').value;
+                const local = document.querySelector('input[name="local"]:checked')?.value;
+                
+                if (!nomeParte || !dataParte || !local) {
+                    alert('Preencha Nome, Data e Local para gerar a imagem e registrar.');
+                    return;
+                }
+                
+                html2canvas(documentoVisual, { scale: 2, logging: false }).then(canvas => {
+                    const dataURL = canvas.toDataURL('image/png');
+                    
+                    const link = document.createElement('a');
+                    link.href = dataURL;
+                    link.download = `Designacao_${nomeParte.replace(/\s/g, '_')}_${dataParte.replace(/\//g, '-')}.png`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    
+                    registrarHistorico();
+                    
+                    form.reset();
+                    atualizarDocumentoVisual(); 
+                });
+            });
+
+            function registrarHistorico() {
+                const nome = document.getElementById('nome').value;
+                const ajudante = document.getElementById('ajudante').value;
+                const dataParte = document.getElementById('data').value;
+                const local = document.querySelector('input[name="local"]:checked')?.value || '';
+                const dataEnvio = new Date().toLocaleDateString('pt-BR'); 
+                
+                const novaLinha = tabelaHistorico.insertRow(0); 
+                
+                novaLinha.insertCell(0).textContent = nome;
+                novaLinha.insertCell(1).textContent = ajudante || '-';
+                novaLinha.insertCell(2).textContent = dataParte;
+                novaLinha.insertCell(3).textContent = local;
+                novaLinha.insertCell(4).textContent = dataEnvio;
+            }
+        });
+    </script>
+</body>
+</html>
